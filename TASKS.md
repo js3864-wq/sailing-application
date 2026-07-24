@@ -5,6 +5,7 @@
 - Multiple reviews per user per spot are allowed; category differentiates them. No unique constraint.
 - Milestone 4: the review PATCH route must explicitly set `updated_at` — Postgres will not.
 - The seed script is idempotent: truncate and reinsert, never duplicate.
+- Dev database: when DATABASE_URL is unset, the app and drizzle-kit use embedded PGlite (./.pglite, gitignored). Setting DATABASE_URL switches to hosted Postgres with no code changes. Approved as a temporary dev convenience.
 
 ## Milestone 1 — Skeleton
 

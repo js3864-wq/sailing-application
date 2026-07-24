@@ -1,5 +1,5 @@
 import { asc, eq } from "drizzle-orm";
-import { db, pool } from "./index.js";
+import { closeDb, db } from "./index.js";
 import { schools, spots } from "./schema.js";
 
 const rows = await db
@@ -19,4 +19,4 @@ for (const row of rows) {
     `${row.spot} (${row.water}) [${row.lat}, ${row.lon}] — school: ${row.school ?? "none"}`,
   );
 }
-await pool.end();
+await closeDb();
