@@ -10,7 +10,7 @@
  * Idempotent: re-running truncates spots/schools/reviews and reinserts.
  */
 import { sql } from "drizzle-orm";
-import { db, pool } from "./index.js";
+import { closeDb, db } from "./index.js";
 import { schools, spots } from "./schema.js";
 
 type SpotSeed = typeof spots.$inferInsert;
@@ -194,7 +194,7 @@ async function seed() {
   const spotCount = seedData.length;
   const schoolCount = seedData.reduce((n, s) => n + s.schools.length, 0);
   console.log(`Seeded ${spotCount} spots and ${schoolCount} schools.`);
-  await pool.end();
+  await closeDb();
 }
 
 seed().catch((err) => {
